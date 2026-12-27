@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -202,13 +203,13 @@ const PromptInput = ({ onPredictionComplete }) => {
         }
 
         headers['Content-Type'] = 'multipart/form-data';
-        const response = await axios.post('http://localhost:8000/api/v1/predictions/predict', formData, { headers });
+        const response = await axios.post(`${API_BASE}/api/v1/predictions/predict`, formData, { headers });
         onPredictionComplete({ ...response.data, type: 'prediction' });
         setFile(null);
         setPromptText('');
       } else {
         // Text-only Conversational Inquiry with Gemini AI Agronomist
-        const response = await axios.post('http://localhost:8000/api/v1/chat/message', { content: promptText.trim() }, { headers });
+        const response = await axios.post(`${API_BASE}/api/v1/chat/message`, { content: promptText.trim() }, { headers });
         onPredictionComplete({
           type: 'chat',
           user_question: promptText.trim(),

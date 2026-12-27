@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { useAuth } from '../context/AuthContext';
 import { 
   FileText, Trash2, Search, CheckCircle, AlertTriangle, 
@@ -18,7 +19,7 @@ const HistoryPage = () => {
     if (!token) return;
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:8000/api/v1/predictions/history', {
+      const response = await axios.get(`${API_BASE}/api/v1/predictions/history`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setTasks(response.data);
@@ -36,7 +37,7 @@ const HistoryPage = () => {
   const handleDeleteTask = async (taskId) => {
     setDeleteError('');
     try {
-      await axios.delete(`http://localhost:8000/api/v1/predictions/history/${taskId}`, {
+      await axios.delete(`${API_BASE}/api/v1/predictions/history/${taskId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setTasks(prev => prev.filter(t => t.id !== taskId));
@@ -102,7 +103,7 @@ const HistoryPage = () => {
                 <div className="history-card-left">
                   {task.image_url ? (
                     <img 
-                      src={`http://localhost:8000${task.image_url}`} 
+                      src={`${API_BASE}${task.image_url}`} 
                       alt="Leaf sample" 
                       style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover', border: '1px solid var(--border-color)' }}
                     />
@@ -127,7 +128,7 @@ const HistoryPage = () => {
 
                 <div className="history-card-right" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   <a
-                    href={`http://localhost:8000/api/v1/predictions/${task.id}/pdf`}
+                    href={`${API_BASE}/api/v1/predictions/${task.id}/pdf`}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-secondary-sm"

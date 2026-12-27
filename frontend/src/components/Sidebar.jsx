@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { 
   Sparkles, Plus, Search, Sidebar as SidebarIcon, 
   Bot, ShieldCheck, Grid, Clock, BookOpen, Folder, 
@@ -33,7 +34,7 @@ const Sidebar = ({ isCollapsed, onToggleCollapse }) => {
       return;
     }
     try {
-      const res = await axios.get('http://localhost:8000/api/v1/projects/', {
+      const res = await axios.get(`${API_BASE}/api/v1/projects/`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProjects(res.data);
@@ -57,7 +58,7 @@ const Sidebar = ({ isCollapsed, onToggleCollapse }) => {
     }
     setLoadingTasks(true);
     try {
-      const response = await axios.get('http://localhost:8000/api/v1/predictions/history', {
+      const response = await axios.get(`${API_BASE}/api/v1/predictions/history`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setRealTasks(response.data);
@@ -84,7 +85,7 @@ const Sidebar = ({ isCollapsed, onToggleCollapse }) => {
     e.stopPropagation();
     if (!token) return;
     try {
-      await axios.delete(`http://localhost:8000/api/v1/predictions/history/${taskId}`, {
+      await axios.delete(`${API_BASE}/api/v1/predictions/history/${taskId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setRealTasks(prev => prev.filter(t => t.id !== taskId));
@@ -99,7 +100,7 @@ const Sidebar = ({ isCollapsed, onToggleCollapse }) => {
     
     try {
       const res = await axios.post(
-        'http://localhost:8000/api/v1/projects/',
+        `${API_BASE}/api/v1/projects/`,
         { name: newProjectName.trim(), description: 'Active potato crop inspection folder.' },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -115,7 +116,7 @@ const Sidebar = ({ isCollapsed, onToggleCollapse }) => {
     e.stopPropagation();
     if (!token || typeof projId !== 'number') return;
     try {
-      await axios.delete(`http://localhost:8000/api/v1/projects/${projId}`, {
+      await axios.delete(`${API_BASE}/api/v1/projects/${projId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProjects(prev => prev.filter(p => p.id !== projId));

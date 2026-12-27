@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { useAuth } from '../context/AuthContext';
 import { 
   BarChart3, PieChart, ShieldCheck, TrendingUp, AlertTriangle, 
@@ -18,7 +19,7 @@ const AnalyticsPage = () => {
     if (!token) return;
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:8000/api/v1/predictions/history', {
+      const response = await axios.get(`${API_BASE}/api/v1/predictions/history`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setHistory(response.data);

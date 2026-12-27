@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { GoogleLogin } from '@react-oauth/google';
+import { GOOGLE_CLIENT_ID } from '../config';
 
 const Login = () => {
   const { login, loginWithGoogle } = useAuth();
@@ -82,21 +83,25 @@ const Login = () => {
           </button>
         </form>
 
-        <div style={{ display: 'flex', alignItems: 'center', margin: '20px 0' }}>
-          <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-color)' }}></div>
-          <span style={{ margin: '0 10px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>or</span>
-          <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-color)' }}></div>
-        </div>
+        {GOOGLE_CLIENT_ID && (
+          <>
+            <div style={{ display: 'flex', alignItems: 'center', margin: '20px 0' }}>
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-color)' }}></div>
+              <span style={{ margin: '0 10px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>or</span>
+              <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-color)' }}></div>
+            </div>
 
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
-          <GoogleLogin
-            onSuccess={handleGoogleSuccess}
-            onError={() => setError('Google Login Failed')}
-            useOneTap
-            shape="rectangular"
-            theme="outline"
-          />
-        </div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={() => setError('Google Login Failed')}
+                useOneTap
+                shape="rectangular"
+                theme="outline"
+              />
+            </div>
+          </>
+        )}
 
         <div className="auth-links">
           Don't have an account? <Link to="/register">Sign up</Link>

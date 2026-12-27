@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { useAuth } from '../context/AuthContext';
 import {
   Users, Activity, Leaf, ShieldCheck, ShieldAlert, TrendingUp,
@@ -7,10 +8,6 @@ import {
   ChevronRight, Server, Cpu, Database, Clock, Eye, BarChart3,
   UserX, UserCheck, Crown, AlertCircle, X
 } from 'lucide-react';
-
-const API_BASE = 'http://localhost:8000';
-
-// ── Small helpers ──────────────────────────────────────────────────────────
 
 const Badge = ({ type, children }) => (
   <span className={`admin-badge admin-badge--${type}`}>{children}</span>

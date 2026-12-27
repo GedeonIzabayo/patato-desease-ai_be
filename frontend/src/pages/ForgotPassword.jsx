@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ const ForgotPassword = () => {
     setMessage('');
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:8000/api/v1/auth/forgot-password', { email });
+      const response = await axios.post(`${API_BASE}/api/v1/auth/forgot-password`, { email });
       setMessage(response.data.message || 'If an account with this email exists, an OTP has been sent.');
       setTimeout(() => {
         navigate(`/reset-password?email=${encodeURIComponent(email)}`);

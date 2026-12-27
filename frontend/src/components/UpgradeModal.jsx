@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { 
   X, Check, Zap, Shield, Sparkles, CreditCard, 
   CheckCircle2, ArrowRight, Lock, Building, Smartphone, Globe, ExternalLink
@@ -125,7 +126,7 @@ const UpgradeModal = ({ isOpen, onClose }) => {
     setErrorMessage('');
     try {
       const response = await axios.post(
-        'http://localhost:8000/api/v1/payments/create-checkout-session',
+        `${API_BASE}/api/v1/payments/create-checkout-session`,
         {
           plan_id: selectedPlan.id,
           success_url: window.location.origin + '/dashboard?upgraded=true',

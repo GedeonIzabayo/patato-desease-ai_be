@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PromptInput from '../components/PromptInput';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { useAuth } from '../context/AuthContext';
 import {
   CheckCircle2, AlertTriangle, X, Leaf, ShieldAlert,
@@ -338,7 +339,7 @@ const PredictionResultCard = ({ prediction, onClose }) => {
           <div style={{ display: 'flex', gap: '8px' }}>
             {prediction.id && (
               <a
-                href={`http://localhost:8000/api/v1/predictions/${prediction.id}/pdf`}
+                href={`${API_BASE}/api/v1/predictions/${prediction.id}/pdf`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-secondary-sm"

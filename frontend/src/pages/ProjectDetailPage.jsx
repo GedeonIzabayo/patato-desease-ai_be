@@ -6,6 +6,7 @@ import {
   UploadCloud, Sparkles
 } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { useAuth } from '../context/AuthContext';
 
 const ProjectDetailPage = () => {
@@ -21,12 +22,12 @@ const ProjectDetailPage = () => {
   const fetchProjectData = async () => {
     if (!token) return;
     try {
-      const projRes = await axios.get(`http://localhost:8000/api/v1/projects/${projectId}`, {
+      const projRes = await axios.get(`${API_BASE}/api/v1/projects/${projectId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProject(projRes.data);
 
-      const scansRes = await axios.get(`http://localhost:8000/api/v1/projects/${projectId}/scans`, {
+      const scansRes = await axios.get(`${API_BASE}/api/v1/projects/${projectId}/scans`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProjectScans(scansRes.data);
@@ -67,7 +68,7 @@ const ProjectDetailPage = () => {
       const headers = { 'Content-Type': 'multipart/form-data' };
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const response = await axios.post('http://localhost:8000/api/v1/predictions/predict', formData, { headers });
+      const response = await axios.post(`${API_BASE}/api/v1/predictions/predict`, formData, { headers });
       
       const newScan = {
         id: response.data.id || Date.now(),
@@ -92,7 +93,7 @@ const ProjectDetailPage = () => {
   const handleDeleteScan = async (scanId) => {
     try {
       if (token) {
-        await axios.delete(`http://localhost:8000/api/v1/predictions/history/${scanId}`, {
+        await axios.delete(`${API_BASE}/api/v1/predictions/history/${scanId}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
       }

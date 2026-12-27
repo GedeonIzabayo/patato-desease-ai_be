@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE } from '../config';
 
 const ResetPassword = () => {
   const [searchParams] = useSearchParams();
@@ -28,7 +29,7 @@ const ResetPassword = () => {
     setMessage('');
     setLoading(true);
     try {
-      await axios.post('http://localhost:8000/api/v1/auth/reset-password', { email, otp, new_password: password });
+      await axios.post(`${API_BASE}/api/v1/auth/reset-password`, { email, otp, new_password: password });
       setMessage('Password has been reset successfully. Redirecting to login...');
       setTimeout(() => {
         navigate('/login');
