@@ -14,15 +14,15 @@ STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "")
 PLAN_PRICES = {
     "pro": {
         "name": "Potato Pro Agronomist",
-        "amount": 1900,  # $19.00 USD
-        "currency": "usd",
+        "amount": 25000,  # 25,000 RWF (zero-decimal currency in Stripe)
+        "currency": "rwf",
         "interval": "month",
         "description": "Unlimited leaf scans, Potato AI 2.0 reasoning, and exportable field reports."
     },
     "enterprise": {
         "name": "Commercial Enterprise Plan",
-        "amount": 7900,  # $79.00 USD
-        "currency": "usd",
+        "amount": 100000,  # 100,000 RWF
+        "currency": "rwf",
         "interval": "month",
         "description": "Multi-seat farm team access, greenhouse API, and custom fine-tuning."
     }

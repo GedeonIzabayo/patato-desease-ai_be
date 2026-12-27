@@ -14,7 +14,7 @@ A commercial-grade agricultural intelligence platform combining PyTorch computer
 3. **Automated Agronomic PDF Certificates**:
    - One-click exportable PDF field diagnostic reports with chemical prescriptions, safety advisories, and agronomist disclaimers.
 4. **Commercial Stripe Subscriptions**:
-   - Built-in Stripe Checkout for **Pro Agronomist ($19/mo)** and **Enterprise ($79/mo)** plans with real-time webhooks.
+   - Built-in Stripe Checkout for **Pro Agronomist (25,000 RWF/mo)** and **Enterprise (100,000 RWF/mo)** plans with real-time webhooks.
 5. **Field Plot & Multi-Project Tracking**:
    - Organize field inspections by plot or greenhouse with database-persisted image archives.
 
@@ -45,7 +45,9 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
 # Start FastAPI server
+source venv/Scripts/activate
 uvicorn api.main:app --reload --port 8000
+
 ```
 
 Interactive API documentation available at: `http://localhost:8000/docs`

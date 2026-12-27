@@ -3277,10 +3277,11 @@ button {
 }
 
 .plan-amount {
-  font-size: 2rem;
+  font-size: 1.65rem;
   font-weight: 800;
   color: var(--text-main);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .plan-period {

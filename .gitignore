@@ -13,3 +13,4 @@ data/splits/*
 models/*.pth
 models/*.pt
 *.log
+.vercel

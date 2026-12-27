@@ -10,7 +10,8 @@ const PLANS = [
   {
     id: 'free',
     name: 'Free Plan',
-    price: '$0',
+    monthlyPrice: 0,
+    price: '0 RWF',
     period: '/month',
     badge: 'Current Plan',
     highlight: false,
@@ -28,7 +29,8 @@ const PLANS = [
   {
     id: 'pro',
     name: 'Potato Pro Agronomist',
-    price: '$19',
+    monthlyPrice: 25000,
+    price: '25,000 RWF',
     period: '/month',
     badge: 'Most Popular',
     highlight: true,
@@ -47,7 +49,8 @@ const PLANS = [
   {
     id: 'enterprise',
     name: 'Commercial Enterprise',
-    price: '$79',
+    monthlyPrice: 100000,
+    price: '100,000 RWF',
     period: '/month',
     badge: 'Enterprise',
     highlight: false,
@@ -86,14 +89,23 @@ const UpgradeModal = ({ isOpen, onClose }) => {
 
   const currentPlanId = user?.plan || 'free';
 
-  const calculatePrice = (basePriceStr) => {
-    const num = parseInt(basePriceStr.replace('$', ''), 10);
-    if (num === 0) return '$0';
+  const calculatePrice = (planOrPrice) => {
+    let num = 0;
+    if (typeof planOrPrice === 'object' && planOrPrice !== null) {
+      num = planOrPrice.monthlyPrice ?? 0;
+    } else if (typeof planOrPrice === 'number') {
+      num = planOrPrice;
+    } else if (typeof planOrPrice === 'string') {
+      num = parseInt(planOrPrice.replace(/[^0-9]/g, ''), 10) || 0;
+    }
+
+    if (num === 0) return '0 RWF';
+
     if (billingCycle === 'yearly') {
       const discounted = Math.round(num * 0.8);
-      return `$${discounted}`;
+      return `${discounted.toLocaleString()} RWF`;
     }
-    return basePriceStr;
+    return `${num.toLocaleString()} RWF`;
   };
 
   const handleSelectPlan = async (plan) => {
@@ -221,7 +233,7 @@ const UpgradeModal = ({ isOpen, onClose }) => {
                         <h4>{plan.name}</h4>
                         <div className="plan-price-wrap">
                           <span className="plan-amount">{price}</span>
-                          <span className="plan-period">{billingCycle === 'yearly' && price !== '$0' ? '/mo (billed annually)' : plan.period}</span>
+                          <span className="plan-period">{billingCycle === 'yearly' && plan.monthlyPrice > 0 ? '/mo (billed annually)' : plan.period}</span>
                         </div>
                         <p className="plan-description">{plan.description}</p>
                       </div>
@@ -334,7 +346,7 @@ const UpgradeModal = ({ isOpen, onClose }) => {
                     onClick={() => setPaymentMethod('momo')}
                   >
                     <Smartphone size={16} />
-                    <span>Mobile Money / MPesa</span>
+                    <span>MTN MoMo / Airtel Money</span>
                   </button>
                 </div>
 
@@ -398,7 +410,7 @@ const UpgradeModal = ({ isOpen, onClose }) => {
                     </>
                   ) : (
                     <div className="form-group">
-                      <label className="form-label">Mobile Number (MTN / Airtel / MPesa)</label>
+                      <label className="form-label">Mobile Number (MTN MoMo / Airtel Money)</label>
                       <input 
                         type="tel" 
                         required
@@ -407,7 +419,7 @@ const UpgradeModal = ({ isOpen, onClose }) => {
                         value={phoneMomo}
                         onChange={(e) => setPhoneMomo(e.target.value)}
                       />
-                      <p className="form-helper-text">A payment prompt PIN will be sent directly to your phone to authorize transaction.</p>
+                      <p className="form-helper-text">A payment prompt PIN will be sent directly to your phone to authorize transaction in Rwandan Francs (RWF).</p>
                     </div>
                   )}
 
@@ -426,7 +438,7 @@ const UpgradeModal = ({ isOpen, onClose }) => {
                     ) : (
                       <>
                         <Lock size={16} />
-                        <span>Pay {calculatePrice(selectedPlan.price)} & Start Subscription</span>
+                        <span>Pay {calculatePrice(selectedPlan)} & Start Subscription</span>
                       </>
                     )}
                   </button>
